@@ -1,0 +1,224 @@
+1.If the signed number placed in R7 is negative, set the Carry flag to 1; otherwise clear it.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+MOV R7, #number
+JNB R7.7, CLEAR_CARRY
+SETB C
+SJMP END
+CLEAR_CARRY:
+CLR C
+END:
+
+2.Increment the DPTR from an initialized value to ABCDh.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+MOV DPTR, #initial_value
+LOOP:
+INC DPTR
+MOV A, DPH
+CJNE A, #0ABh, LOOP
+MOV A, DPL
+CJNE A, #0CDh, LOOP
+
+3.Decrement the DPTR from any initialized value to 0033h, as a 16-bit register.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+MOV DPTR, #initial_value
+LOOP:
+DEC DPTR
+MOV A, DPH
+CJNE A, #00h, LOOP
+MOV A, DPL
+CJNE A, #33h, LOOP
+
+4.Use R4 (LSB) and R5 (MSB) as a single 16-bit counter, and decrement the pair until they equal 0000h.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+MOV R4, #initial_value_LSB
+MOV R5, #initial_value_MSB
+LOOP:
+DEC R4
+CJNE R4, #00h, LOOP
+DEC R5
+CJNE R5, #00h, LOOP
+
+5.Get the contents of the PC to the DPTR.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+MOV DPTR, PC
+
+6.Get the contents of the DPTR to the PC.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+MOV PC, DPTR
+
+7.Get any 2 bytes you wish to the PC.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+MOV PC, #byte1
+MOV PC, #byte2
+
+8.Write a simple subroutine, call it, and jump back to the calling program after adjusting the stack pointer.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+SUBROUTINE:
+    ; subroutine code here
+    RET
+
+MAIN:
+    LCALL SUBROUTINE
+    ADD SP, #2
+
+
+9.Put one random number in R2 and another in R5. Increment R2 and decrement R5 until they are equal.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+MOV R2, #random_number1
+MOV R5, #random_number2
+LOOP:
+INC R2
+DEC R5
+CJNE R2, R5, LOOP
+
+
+10.Fill external memory locations 100h to 200h with the number AAh.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+MOV DPTR, #100h
+LOOP:
+MOVX @DPTR, A, #0AAh
+INC DPTR
+CJNE DPTR, #200h, LOOP
+
+
+11.Transfer the data in internal RAM locations 10h to 20h to internal RAM locations 30h to 40h.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+MOV R0, #10h
+MOV R1, #30h
+LOOP:
+MOV A, @R0
+MOV @R1, A
+INC R0
+INC R1
+CJNE R0, #20h, LOOP
+
+12.Set every third byte in internal RAM from address 20h to 7Fh, to FFh.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+MOV R0, #20h
+LOOP:
+MOV @R0, #0FFh
+ADD R0, #3
+CJNE R0, #80h, LOOP
+
+13.Count the number of bytes in external RAM locations 100h to 200h that are greater than the random unsigned number in R3 and less than the random unsigned number in R4. Use registers R6 (LSB) and R7 (MSB) to hold the count.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+MOV DPTR, #100h
+MOV R6, #00h
+MOV R7, #00h
+LOOP:
+MOVX A, @DPTR
+CJNE A, R3, CHECK_UPPER
+INC R6
+CHECK_UPPER:
+CJNE A, R4, LOOP
+INC R7
+LOOP:
+INC DPTR
+CJNE DPTR, #200h, LOOP
+
+
+14.Assuming the crystal frequency is 10-megahertz, write a program that will use timer 1 to interrupt the program after a delay of 2 ms.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+MOV TMOD, #01h
+MOV TH1, #0FAh
+MOV TL1, #06h
+SETB TR1
+WAIT:
+JNB TF1, WAIT
+CLR TR1
+CLR TF1
+
+
+15.Put the address of every internal RAM byte from 50h to 70h in the address; for instance, internal RAM location 6Dh would contain 6Dh.
+assembly
+
+Verify
+
+Open In Editor
+Edit
+Copy code
+MOV R0,
